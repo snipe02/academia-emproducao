@@ -31,444 +31,232 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Firebase SDK (compat) -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+
     <style>
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        font-family: "DM Sans", sans-serif;
-        background: #0b120f;
-        color: #edf4ee;
-      }
+      * { box-sizing: border-box; }
+      body { font-family: "DM Sans", sans-serif; background: #0b120f; color: #edf4ee; }
       .glass {
-        background: linear-gradient(
-          145deg,
-          rgba(30, 48, 38, 0.92),
-          rgba(17, 29, 22, 0.92)
-        );
+        background: linear-gradient(145deg, rgba(30, 48, 38, 0.92), rgba(17, 29, 22, 0.92));
         border: 1px solid rgba(190, 242, 100, 0.1);
         backdrop-filter: blur(14px);
       }
-      .muted {
-        color: #91a397;
-      }
+      .muted { color: #91a397; }
       .navbtn {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        width: 100%;
-        padding: 12px 14px;
-        border-radius: 13px;
-        color: #9eafa4;
-        text-align: left;
-        transition: 0.2s;
+        display: flex; align-items: center; gap: 12px; width: 100%;
+        padding: 12px 14px; border-radius: 13px; color: #9eafa4;
+        text-align: left; transition: 0.2s;
       }
-      .navbtn:hover,
-      .navbtn.active {
-        background: rgba(163, 230, 53, 0.12);
-        color: #bef264;
-      }
-      .navbtn.active {
-        box-shadow: inset 3px 0 #a3e635;
-      }
+      .navbtn:hover, .navbtn.active { background: rgba(163, 230, 53, 0.12); color: #bef264; }
+      .navbtn.active { box-shadow: inset 3px 0 #a3e635; }
       .field {
-        width: 100%;
-        background: #101a16;
-        border: 1px solid #314439;
-        border-radius: 12px;
-        padding: 11px 13px;
-        color: #eff7ef;
-        outline: none;
-        transition: 0.2s;
+        width: 100%; background: #101a16; border: 1px solid #314439;
+        border-radius: 12px; padding: 11px 13px; color: #eff7ef;
+        outline: none; transition: 0.2s;
       }
-      .field:focus {
-        border-color: #a3e635;
-        box-shadow: 0 0 0 3px #a3e63520;
-      }
-      .btn {
-        border-radius: 12px;
-        padding: 10px 15px;
-        font-weight: 700;
-        transition: 0.2s;
-      }
-      .btn-primary {
-        background: #a3e635;
-        color: #15200e;
-      }
-      .btn-primary:hover {
-        background: #bef264;
-        transform: translateY(-1px);
-      }
-      .btn-primary:disabled {
-        opacity: 0.45;
-        cursor: not-allowed;
-        transform: none;
-      }
-      .btn-ghost {
-        background: #ffffff0b;
-        border: 1px solid #ffffff16;
-        color: #e8f1e9;
-      }
-      .btn-ghost:hover {
-        background: #ffffff16;
-      }
+      .field:focus { border-color: #a3e635; box-shadow: 0 0 0 3px #a3e63520; }
+      .btn { border-radius: 12px; padding: 10px 15px; font-weight: 700; transition: 0.2s; }
+      .btn-primary { background: #a3e635; color: #15200e; }
+      .btn-primary:hover { background: #bef264; transform: translateY(-1px); }
+      .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+      .btn-ghost { background: #ffffff0b; border: 1px solid #ffffff16; color: #e8f1e9; }
+      .btn-ghost:hover { background: #ffffff16; }
       .stat {
         background: linear-gradient(145deg, #1a2a20, #111c16);
-        border: 1px solid #b7ed5b18;
-        border-radius: 18px;
+        border: 1px solid #b7ed5b18; border-radius: 18px;
       }
-      .page {
-        display: none;
-        animation: rise 0.35s ease;
-      }
-      .page.active {
-        display: block;
-      }
+      .page { display: none; animation: rise 0.35s ease; }
+      .page.active { display: block; }
       @keyframes rise {
-        from {
-          opacity: 0;
-          transform: translateY(10px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
       }
       @keyframes pulse {
-        0%,
-        100% {
-          box-shadow: 0 0 0 0 #a3e63555;
-        }
-        50% {
-          box-shadow: 0 0 0 8px #a3e63500;
-        }
+        0%, 100% { box-shadow: 0 0 0 0 #a3e63555; }
+        50% { box-shadow: 0 0 0 8px #a3e63500; }
       }
       .live-dot {
-        width: 8px;
-        height: 8px;
-        background: #a3e635;
-        border-radius: 50%;
-        animation: pulse 1.8s infinite;
+        width: 8px; height: 8px; background: #a3e635; border-radius: 50%;
+        animation: pulse 1.8s infinite; transition: background 0.3s;
       }
-      .progress {
-        height: 7px;
-        background: #ffffff12;
-        border-radius: 99px;
-        overflow: hidden;
-      }
+      .progress { height: 7px; background: #ffffff12; border-radius: 99px; overflow: hidden; }
       .progress > span {
-        display: block;
-        height: 100%;
+        display: block; height: 100%;
         background: linear-gradient(90deg, #84cc16, #d9f99d);
-        border-radius: 99px;
-        transition: width 0.3s;
+        border-radius: 99px; transition: width 0.3s;
       }
-      .table-row {
-        border-bottom: 1px solid #ffffff0d;
-      }
+      .table-row { border-bottom: 1px solid #ffffff0d; }
       .tag {
-        font-size: 11px;
-        padding: 4px 8px;
-        border-radius: 99px;
-        background: #a3e63518;
-        color: #bef264;
+        font-size: 11px; padding: 4px 8px; border-radius: 99px;
+        background: #a3e63518; color: #bef264;
       }
       .modal-back {
-        position: fixed;
-        inset: 0;
-        background: #000b;
-        display: none;
-        align-items: center;
-        justify-content: center;
-        padding: 16px;
-        z-index: 50;
+        position: fixed; inset: 0; background: #000b; display: none;
+        align-items: center; justify-content: center; padding: 16px; z-index: 50;
       }
-      .modal-back.open {
-        display: flex;
-      }
+      .modal-back.open { display: flex; }
       .modal {
-        width: min(600px, 100%);
-        max-height: 90vh;
-        overflow: auto;
-        background: #142119;
-        border: 1px solid #526b4d;
-        border-radius: 22px;
-        padding: 22px;
-        animation: rise 0.2s ease;
+        width: min(600px, 100%); max-height: 90vh; overflow: auto;
+        background: #142119; border: 1px solid #526b4d;
+        border-radius: 22px; padding: 22px; animation: rise 0.2s ease;
       }
       .toast {
-        position: fixed;
-        right: 20px;
-        bottom: 20px;
-        background: #d9f99d;
-        color: #17220e;
-        padding: 12px 18px;
-        border-radius: 12px;
-        font-weight: 700;
-        z-index: 80;
-        box-shadow: 0 10px 40px #0008;
-        animation: rise 0.2s ease;
-        max-width: calc(100vw - 40px);
+        position: fixed; right: 20px; bottom: 20px; background: #d9f99d;
+        color: #17220e; padding: 12px 18px; border-radius: 12px;
+        font-weight: 700; z-index: 80; box-shadow: 0 10px 40px #0008;
+        animation: rise 0.2s ease; max-width: calc(100vw - 40px);
       }
-      .mobile-nav {
-        display: none;
-      }
+      .mobile-nav { display: none; }
       @media (max-width: 800px) {
-        .sidebar {
-          display: none;
-        }
+        .sidebar { display: none; }
         .mobile-nav {
-          display: flex;
-          position: fixed;
-          bottom: 0;
-          left: 0;
-          right: 0;
-          z-index: 30;
-          background: #111d16ed;
-          backdrop-filter: blur(16px);
-          border-top: 1px solid #ffffff15;
-          justify-content: space-around;
+          display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+          background: #111d16ed; backdrop-filter: blur(16px);
+          border-top: 1px solid #ffffff15; justify-content: space-around;
           padding: 9px 4px calc(9px + env(safe-area-inset-bottom));
         }
         .mobile-nav button {
-          font-size: 10px;
-          color: #9eafa4;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          gap: 4px;
-          padding: 5px;
+          font-size: 10px; color: #9eafa4; display: flex; flex-direction: column;
+          align-items: center; gap: 4px; padding: 5px;
         }
-        .mobile-nav button.active {
-          color: #bef264;
-        }
-        .main {
-          margin-left: 0 !important;
-          padding: 18px 14px 100px !important;
-        }
-        .topbar {
-          padding: 14px !important;
-        }
-        .hide-mobile {
-          display: none !important;
-        }
-        .grid-stats {
-          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        }
-        .mobile-stack {
-          grid-template-columns: 1fr !important;
-        }
+        .mobile-nav button.active { color: #bef264; }
+        .main { margin-left: 0 !important; padding: 18px 14px 100px !important; }
+        .topbar { padding: 14px !important; }
+        .hide-mobile { display: none !important; }
+        .grid-stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+        .mobile-stack { grid-template-columns: 1fr !important; }
       }
     </style>
   </head>
   <body>
     <!-- ================= TELA DE LOGIN ================= -->
-    <div
-      id="loginScreen"
-      class="min-h-screen flex items-center justify-center p-5 relative overflow-hidden"
-    >
-      <div
-        class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-lime-300/10 blur-3xl"
-      ></div>
-      <div
-        class="absolute -left-24 -bottom-24 w-96 h-96 rounded-full bg-lime-300/5 blur-3xl"
-      ></div>
+    <div id="loginScreen" class="min-h-screen flex items-center justify-center p-5 relative overflow-hidden">
+      <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-lime-300/10 blur-3xl"></div>
+      <div class="absolute -left-24 -bottom-24 w-96 h-96 rounded-full bg-lime-300/5 blur-3xl"></div>
 
-      <div
-        class="glass rounded-3xl p-7 md:p-9 w-full max-w-md relative shadow-glow"
-      >
+      <div class="glass rounded-3xl p-7 md:p-9 w-full max-w-md relative shadow-glow">
         <div class="flex items-center gap-3 mb-8">
-          <div
-            class="w-12 h-12 rounded-2xl bg-lime-400 text-[#14200e] grid place-items-center text-2xl font-black"
-          >
-            P
-          </div>
+          <div class="w-12 h-12 rounded-2xl bg-lime-400 text-[#14200e] grid place-items-center text-2xl font-black">P</div>
           <div>
-            <div class="font-extrabold tracking-wide text-xl">
-              MIKE<span class="text-lime-300">FITS</span>
-            </div>
-            <div class="text-[10px] tracking-[.25em] muted">
-              ACADEMIA INTELIGENTE
-            </div>
+            <div class="font-extrabold tracking-wide text-xl">MIKE<span class="text-lime-300">FITS</span></div>
+            <div class="text-[10px] tracking-[.25em] muted">ACADEMIA INTELIGENTE</div>
           </div>
         </div>
 
         <h1 class="text-2xl font-extrabold">Bem-vindo de volta</h1>
-        <p class="text-sm muted mt-1 mb-6">
-          Entre para acessar seus treinos da semana.
-        </p>
+        <p class="text-sm muted mt-1 mb-6">Entre para acessar seus treinos da semana.</p>
 
         <form id="loginForm" class="space-y-4">
           <div>
             <label class="text-xs muted block mb-1">E-mail</label>
-            <input
-              id="loginEmail"
-              type="email"
-              class="field"
-              required
-              placeholder="voce@email.com"
-              autocomplete="username"
-            />
+            <input id="loginEmail" type="email" class="field" required placeholder="voce@email.com" autocomplete="username" />
           </div>
           <div>
             <label class="text-xs muted block mb-1">Senha</label>
-            <input
-              id="loginPass"
-              type="password"
-              class="field"
-              required
-              placeholder="••••••"
-              autocomplete="current-password"
-            />
+            <input id="loginPass" type="password" class="field" required placeholder="••••••" autocomplete="current-password" />
           </div>
-          <button type="submit" class="btn btn-primary w-full">Entrar</button>
+          <button type="submit" class="btn btn-primary w-full" id="loginBtn">Entrar</button>
         </form>
 
-        <div
-          class="mt-6 p-3 rounded-xl bg-lime-300/10 text-xs text-lime-100 leading-relaxed"
-        >
+        <div class="mt-6 p-3 rounded-xl bg-lime-300/10 text-xs text-lime-100 leading-relaxed">
           <b>Acesso do personal:</b> admin@pulsefit.com · 123456<br />
           <b>Aluno demo:</b> ana@pulsefit.com · 123456
+        </div>
+
+        <div id="firebaseWarning" class="mt-4 p-3 rounded-xl bg-amber-300/10 text-xs text-amber-100 leading-relaxed hidden">
+          ⚠️ <b>Firebase não configurado.</b> Os dados ficam salvos apenas neste aparelho.
+          Para sincronizar entre celular e computador, siga as instruções no topo do código.
+        </div>
+
+        <div class="mt-4 flex items-center justify-center gap-2 text-xs muted">
+          <span class="live-dot" id="loginConnDot"></span>
+          <span id="loginConnLabel">Conectando…</span>
         </div>
       </div>
     </div>
 
     <!-- ================= APLICAÇÃO ================= -->
     <div id="app" class="hidden min-h-screen">
-      <aside
-        class="sidebar fixed left-0 top-0 bottom-0 w-[250px] p-5 border-r border-white/10 bg-[#0e1812] z-20 flex flex-col"
-      >
+      <aside class="sidebar fixed left-0 top-0 bottom-0 w-[250px] p-5 border-r border-white/10 bg-[#0e1812] z-20 flex flex-col">
         <div class="flex items-center gap-3 px-2 mb-8 mt-2">
-          <div
-            class="w-11 h-11 rounded-2xl bg-lime-400 text-[#14200e] grid place-items-center text-2xl font-black"
-          >
-            P
-          </div>
+          <div class="w-11 h-11 rounded-2xl bg-lime-400 text-[#14200e] grid place-items-center text-2xl font-black">P</div>
           <div>
-            <div class="font-extrabold tracking-wide text-lg">
-              PULSE<span class="text-lime-300">FIT</span>
-            </div>
-            <div class="text-[10px] tracking-[.25em] muted">
-              ACADEMIA INTELIGENTE
-            </div>
+            <div class="font-extrabold tracking-wide text-lg">PULSE<span class="text-lime-300">FIT</span></div>
+            <div class="text-[10px] tracking-[.25em] muted">ACADEMIA INTELIGENTE</div>
           </div>
         </div>
 
-        <div
-          class="text-[10px] uppercase tracking-[.2em] muted px-3 mb-3"
-          id="menuLabel"
-        >
-          Menu principal
-        </div>
+        <div class="text-[10px] uppercase tracking-[.2em] muted px-3 mb-3" id="menuLabel">Menu principal</div>
         <nav id="mainNav" class="space-y-1"></nav>
 
-        <div
-          class="mt-6 p-4 rounded-2xl bg-lime-300/10 border border-lime-300/15"
-        >
-          <div class="text-lime-200 text-sm font-bold" id="sideInfoTitle">
-            Academia em movimento
-          </div>
-          <p class="text-xs muted mt-2 leading-relaxed" id="sideInfoText">
-            Organize os treinos e acompanhe a evolução de cada aluno.
-          </p>
+        <div class="mt-6 p-4 rounded-2xl bg-lime-300/10 border border-lime-300/15">
+          <div class="text-lime-200 text-sm font-bold" id="sideInfoTitle">Academia em movimento</div>
+          <p class="text-xs muted mt-2 leading-relaxed" id="sideInfoText">Organize os treinos e acompanhe a evolução de cada aluno.</p>
           <div class="flex items-center gap-2 mt-4 text-xs text-lime-200">
-            <span class="live-dot"></span> Sistema ativo
+            <span class="live-dot" id="connDot"></span>
+            <span id="connLabel">Sistema ativo</span>
           </div>
         </div>
 
         <div class="mt-auto pt-6">
           <div class="flex items-center gap-2 mb-3">
-            <div
-              class="w-9 h-9 rounded-full bg-lime-300 text-green-950 grid place-items-center font-black text-sm shrink-0"
-              id="avatar"
-            >
-              PF
-            </div>
+            <div class="w-9 h-9 rounded-full bg-lime-300 text-green-950 grid place-items-center font-black text-sm shrink-0" id="avatar">PF</div>
             <div class="min-w-0">
               <div class="text-sm font-bold truncate" id="userName">—</div>
               <div class="text-[11px] muted truncate" id="userRole">—</div>
             </div>
           </div>
-          <button class="btn btn-ghost w-full text-sm" onclick="logout()">
-            Sair da conta
-          </button>
+          <button class="btn btn-ghost w-full text-sm" onclick="logout()">Sair da conta</button>
         </div>
       </aside>
 
       <main class="main ml-[250px] p-7 lg:p-9">
         <header class="topbar flex items-center justify-between mb-8 px-1">
           <div>
-            <div class="text-xs muted tracking-widest uppercase">
-              Painel de controle
-            </div>
-            <h1 id="pageTitle" class="text-2xl md:text-3xl font-extrabold mt-1">
-              Visão geral
-            </h1>
+            <div class="text-xs muted tracking-widest uppercase">Painel de controle</div>
+            <h1 id="pageTitle" class="text-2xl md:text-3xl font-extrabold mt-1">Visão geral</h1>
           </div>
           <div class="flex items-center gap-3">
             <div class="hide-mobile text-right">
               <div class="text-sm font-bold" id="topUserName">Pulse Fit</div>
               <div class="text-xs muted" id="topUserRole">Área do personal</div>
             </div>
-            <div
-              class="w-10 h-10 rounded-full bg-lime-300 text-green-950 grid place-items-center font-black"
-              id="topAvatar"
-            >
-              PF
-            </div>
+            <div class="w-10 h-10 rounded-full bg-lime-300 text-green-950 grid place-items-center font-black" id="topAvatar">PF</div>
           </div>
         </header>
 
         <!-- ============ PÁGINAS DO PERSONAL ============ -->
         <section id="dashboard" class="page">
-          <div
-            class="glass rounded-3xl p-6 md:p-8 mb-6 relative overflow-hidden"
-          >
-            <div
-              class="absolute -right-12 -top-20 w-64 h-64 rounded-full bg-lime-300/10 blur-3xl"
-            ></div>
+          <div class="glass rounded-3xl p-6 md:p-8 mb-6 relative overflow-hidden">
+            <div class="absolute -right-12 -top-20 w-64 h-64 rounded-full bg-lime-300/10 blur-3xl"></div>
             <div class="relative max-w-2xl">
               <span class="tag">SEU ESPAÇO, SUA EVOLUÇÃO</span>
-              <h2
-                class="text-3xl md:text-4xl font-extrabold mt-4 leading-tight"
-              >
-                Treino inteligente.<br /><span class="text-lime-300"
-                  >Resultados reais.</span
-                >
+              <h2 class="text-3xl md:text-4xl font-extrabold mt-4 leading-tight">
+                Treino inteligente.<br /><span class="text-lime-300">Resultados reais.</span>
               </h2>
               <p class="muted mt-3 max-w-lg">
-                Gerencie alunos, monte fichas personalizadas e acompanhe cada
-                repetição em um só lugar.
+                Gerencie alunos, monte fichas personalizadas e acompanhe cada repetição em um só lugar.
               </p>
               <div class="flex flex-wrap gap-3 mt-6">
-                <button class="btn btn-primary" onclick="openStudentModal()">
-                  ＋ Cadastrar aluno
-                </button>
-                <button class="btn btn-ghost" onclick="showPage('treinos')">
-                  Montar treino →
-                </button>
+                <button class="btn btn-primary" onclick="openStudentModal()">＋ Cadastrar aluno</button>
+                <button class="btn btn-ghost" onclick="showPage('treinos')">Montar treino →</button>
               </div>
             </div>
           </div>
 
-          <div
-            class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 grid-stats mb-7"
-          >
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 grid-stats mb-7">
             <div class="stat p-4 md:p-5">
               <div class="muted text-xs">Alunos cadastrados</div>
-              <div id="statStudents" class="text-3xl font-extrabold mt-2">
-                0
-              </div>
+              <div id="statStudents" class="text-3xl font-extrabold mt-2">0</div>
               <div class="text-xs text-lime-300 mt-2">Base de alunos</div>
             </div>
             <div class="stat p-4 md:p-5">
               <div class="muted text-xs">Fichas criadas</div>
-              <div id="statWorkouts" class="text-3xl font-extrabold mt-2">
-                0
-              </div>
-              <div class="text-xs text-lime-300 mt-2">
-                Treinos personalizados
-              </div>
+              <div id="statWorkouts" class="text-3xl font-extrabold mt-2">0</div>
+              <div class="text-xs text-lime-300 mt-2">Treinos personalizados</div>
             </div>
             <div class="stat p-4 md:p-5">
               <div class="muted text-xs">Séries concluídas</div>
@@ -491,40 +279,21 @@
                   <h3 class="font-bold text-lg">Alunos recentes</h3>
                   <p class="text-xs muted">Acesso rápido aos cadastros</p>
                 </div>
-                <button
-                  class="text-lime-300 text-sm"
-                  onclick="showPage('alunos')"
-                >
-                  Ver todos →
-                </button>
+                <button class="text-lime-300 text-sm" onclick="showPage('alunos')">Ver todos →</button>
               </div>
               <div id="recentStudents" class="space-y-3">
-                <p class="muted text-sm py-5 text-center">
-                  Nenhum aluno cadastrado ainda.
-                </p>
+                <p class="muted text-sm py-5 text-center">Nenhum aluno cadastrado ainda.</p>
               </div>
             </div>
             <div class="glass rounded-2xl p-5">
               <h3 class="font-bold text-lg">Horário de funcionamento</h3>
-              <p class="text-xs muted mt-1 mb-5">
-                A academia abre de segunda a sexta-feira.
-              </p>
+              <p class="text-xs muted mt-1 mb-5">A academia abre de segunda a sexta-feira.</p>
               <div class="space-y-3 text-sm">
-                <div class="flex justify-between">
-                  <span class="muted">Segunda a sexta</span><b>06:00 – 22:00</b>
-                </div>
-                <div class="flex justify-between">
-                  <span class="muted">Sábado</span
-                  ><span class="text-rose-300">Fechado</span>
-                </div>
-                <div class="flex justify-between">
-                  <span class="muted">Domingo</span
-                  ><span class="text-rose-300">Fechado</span>
-                </div>
+                <div class="flex justify-between"><span class="muted">Segunda a sexta</span><b>06:00 – 22:00</b></div>
+                <div class="flex justify-between"><span class="muted">Sábado</span><span class="text-rose-300">Fechado</span></div>
+                <div class="flex justify-between"><span class="muted">Domingo</span><span class="text-rose-300">Fechado</span></div>
               </div>
-              <div
-                class="mt-6 p-3 rounded-xl bg-lime-300/10 text-xs text-lime-100"
-              >
+              <div class="mt-6 p-3 rounded-xl bg-lime-300/10 text-xs text-lime-100">
                 💡 Os horários podem ser ajustados conforme a administração.
               </div>
             </div>
@@ -535,21 +304,12 @@
           <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
             <div>
               <h2 class="text-xl font-bold">Cadastro de alunos</h2>
-              <p class="text-sm muted">
-                Gerencie os dados, o acesso e as fichas individuais.
-              </p>
+              <p class="text-sm muted">Gerencie os dados, o acesso e as fichas individuais.</p>
             </div>
-            <button class="btn btn-primary" onclick="openStudentModal()">
-              ＋ Novo aluno
-            </button>
+            <button class="btn btn-primary" onclick="openStudentModal()">＋ Novo aluno</button>
           </div>
           <div class="glass rounded-2xl p-4 mb-4">
-            <input
-              id="studentSearch"
-              class="field"
-              placeholder="Buscar por nome, CPF ou e-mail..."
-              oninput="renderStudents()"
-            />
+            <input id="studentSearch" class="field" placeholder="Buscar por nome, CPF ou e-mail..." oninput="renderStudents()" />
           </div>
           <div class="glass rounded-2xl overflow-hidden">
             <div id="studentList" class="p-4">
@@ -562,19 +322,11 @@
           <div class="flex flex-wrap justify-between items-center gap-3 mb-5">
             <div>
               <h2 class="text-xl font-bold">Fichas de treino</h2>
-              <p class="text-sm muted">
-                O personal define os exercícios, séries, repetições e o dia da
-                semana.
-              </p>
+              <p class="text-sm muted">O personal define os exercícios, séries, repetições e o dia da semana.</p>
             </div>
-            <button class="btn btn-primary" onclick="openWorkoutModal()">
-              ＋ Criar ficha
-            </button>
+            <button class="btn btn-primary" onclick="openWorkoutModal()">＋ Criar ficha</button>
           </div>
-          <div
-            id="workoutList"
-            class="grid md:grid-cols-2 xl:grid-cols-3 gap-4"
-          >
+          <div id="workoutList" class="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
             <p class="muted">Nenhuma ficha criada.</p>
           </div>
         </section>
@@ -582,9 +334,7 @@
         <section id="acompanhamento" class="page">
           <div class="mb-5">
             <h2 class="text-xl font-bold">Acompanhamento ao vivo</h2>
-            <p class="text-sm muted">
-              Veja os exercícios registrados e o progresso das sessões.
-            </p>
+            <p class="text-sm muted">Veja os exercícios registrados e o progresso das sessões em tempo real.</p>
           </div>
           <div class="glass rounded-2xl p-4 mb-4">
             <label class="text-xs muted block mb-2">Filtrar aluno</label>
@@ -593,68 +343,40 @@
             </select>
           </div>
           <div id="liveList" class="space-y-4">
-            <p class="muted text-center py-8">
-              Ainda não há atividades registradas.
-            </p>
+            <p class="muted text-center py-8">Ainda não há atividades registradas.</p>
           </div>
           <p class="text-xs muted mt-5">
-            * Nesta versão, os dados são salvos neste navegador. Para
-            acompanhamento remoto real entre celulares e computador, é
-            necessário conectar um banco de dados e autenticação online.
+            ✅ Sincronizado em tempo real via Firebase. O que o aluno marca no celular aparece aqui automaticamente.
           </p>
         </section>
 
         <!-- ============ PÁGINAS DO ALUNO ============ -->
         <section id="meusTreinos" class="page">
-          <div
-            class="glass rounded-3xl p-6 md:p-8 mb-6 relative overflow-hidden"
-          >
-            <div
-              class="absolute -right-12 -top-20 w-64 h-64 rounded-full bg-lime-300/10 blur-3xl"
-            ></div>
+          <div class="glass rounded-3xl p-6 md:p-8 mb-6 relative overflow-hidden">
+            <div class="absolute -right-12 -top-20 w-64 h-64 rounded-full bg-lime-300/10 blur-3xl"></div>
             <div class="relative">
               <span class="tag">SUA SEMANA DE TREINOS</span>
-              <h2
-                id="greeting"
-                class="text-2xl md:text-3xl font-extrabold mt-4"
-              >
-                Olá!
-              </h2>
+              <h2 id="greeting" class="text-2xl md:text-3xl font-extrabold mt-4">Olá!</h2>
               <p id="greetingSub" class="muted mt-2 text-sm"></p>
               <div class="grid grid-cols-3 gap-3 mt-6 max-w-lg grid-stats">
                 <div class="stat p-3">
                   <div class="muted text-[11px]">Fichas</div>
-                  <div
-                    id="stuStatWorkouts"
-                    class="text-2xl font-extrabold mt-1"
-                  >
-                    0
-                  </div>
+                  <div id="stuStatWorkouts" class="text-2xl font-extrabold mt-1">0</div>
                 </div>
                 <div class="stat p-3">
                   <div class="muted text-[11px]">Séries feitas</div>
-                  <div id="stuStatSets" class="text-2xl font-extrabold mt-1">
-                    0
-                  </div>
+                  <div id="stuStatSets" class="text-2xl font-extrabold mt-1">0</div>
                 </div>
                 <div class="stat p-3">
                   <div class="muted text-[11px]">Exercícios</div>
-                  <div id="stuStatEx" class="text-2xl font-extrabold mt-1">
-                    0
-                  </div>
+                  <div id="stuStatEx" class="text-2xl font-extrabold mt-1">0</div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div
-            id="dayStrip"
-            class="grid grid-cols-7 gap-1.5 md:gap-2 mb-6"
-          ></div>
-          <div
-            id="studentWorkoutList"
-            class="grid md:grid-cols-2 xl:grid-cols-3 gap-4"
-          ></div>
+          <div id="dayStrip" class="grid grid-cols-7 gap-1.5 md:gap-2 mb-6"></div>
+          <div id="studentWorkoutList" class="grid md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
         </section>
 
         <section id="historico" class="page">
@@ -665,11 +387,9 @@
           <div id="studentHistory" class="space-y-3"></div>
         </section>
 
-        <footer
-          class="mt-10 pt-5 border-t border-white/10 flex flex-wrap justify-between gap-2 text-xs muted"
-        >
-          <span>© 2026 Pulse Fit · Gestão de academia</span
-          ><span>Feito para evoluir com você.</span>
+        <footer class="mt-10 pt-5 border-t border-white/10 flex flex-wrap justify-between gap-2 text-xs muted">
+          <span>© 2026 Pulse Fit · Gestão de academia</span>
+          <span>Feito para evoluir com você.</span>
         </footer>
       </main>
 
@@ -677,168 +397,89 @@
     </div>
 
     <!-- ================= MODAIS ================= -->
-    <div
-      id="studentModal"
-      class="modal-back"
-      onclick="if (event.target === this) closeModal('studentModal');"
-    >
+    <div id="studentModal" class="modal-back" onclick="if (event.target === this) closeModal('studentModal');">
       <div class="modal">
         <div class="flex justify-between items-center mb-5">
           <div>
-            <h3 id="studentModalTitle" class="text-xl font-extrabold">
-              Cadastrar aluno
-            </h3>
-            <p id="studentModalSub" class="text-xs muted">
-              Preencha os dados para criar o perfil.
-            </p>
+            <h3 id="studentModalTitle" class="text-xl font-extrabold">Cadastrar aluno</h3>
+            <p id="studentModalSub" class="text-xs muted">Preencha os dados para criar o perfil.</p>
           </div>
-          <button onclick="closeModal('studentModal')" class="text-2xl muted">
-            ×
-          </button>
+          <button onclick="closeModal('studentModal')" class="text-2xl muted">×</button>
         </div>
         <form id="studentForm" class="space-y-4">
           <input type="hidden" id="studentEditId" />
           <div>
-            <label class="text-xs muted block mb-1">Nome completo *</label
-            ><input
-              id="studentName"
-              class="field"
-              required
-              maxlength="90"
-              placeholder="Ex.: Ana Souza"
-            />
+            <label class="text-xs muted block mb-1">Nome completo *</label>
+            <input id="studentName" class="field" required maxlength="90" placeholder="Ex.: Ana Souza" />
           </div>
           <div>
-            <label class="text-xs muted block mb-1">CPF *</label
-            ><input
-              id="studentCpf"
-              class="field"
-              required
-              inputmode="numeric"
-              maxlength="14"
-              placeholder="000.000.000-00"
-            />
+            <label class="text-xs muted block mb-1">CPF *</label>
+            <input id="studentCpf" class="field" required inputmode="numeric" maxlength="14" placeholder="000.000.000-00" />
           </div>
           <div>
-            <label class="text-xs muted block mb-1">E-mail de acesso *</label
-            ><input
-              id="studentEmail"
-              type="email"
-              class="field"
-              required
-              placeholder="aluno@email.com"
-              autocomplete="off"
-            />
+            <label class="text-xs muted block mb-1">E-mail de acesso *</label>
+            <input id="studentEmail" type="email" class="field" required placeholder="aluno@email.com" autocomplete="off" />
           </div>
           <div>
-            <label class="text-xs muted block mb-1">Senha de acesso *</label
-            ><input
-              id="studentPass"
-              class="field"
-              required
-              minlength="4"
-              placeholder="Mínimo 4 caracteres"
-              autocomplete="new-password"
-            />
+            <label class="text-xs muted block mb-1">Senha de acesso *</label>
+            <input id="studentPass" class="field" required minlength="4" placeholder="Mínimo 4 caracteres" autocomplete="new-password" />
           </div>
           <div class="flex justify-end gap-2 pt-2">
-            <button
-              type="button"
-              class="btn btn-ghost"
-              onclick="closeModal('studentModal')"
-            >
-              Cancelar
-            </button>
+            <button type="button" class="btn btn-ghost" onclick="closeModal('studentModal')">Cancelar</button>
             <button class="btn btn-primary">Salvar aluno</button>
           </div>
         </form>
       </div>
     </div>
 
-    <div
-      id="workoutModal"
-      class="modal-back"
-      onclick="if (event.target === this) closeModal('workoutModal');"
-    >
+    <div id="workoutModal" class="modal-back" onclick="if (event.target === this) closeModal('workoutModal');">
       <div class="modal">
         <div class="flex justify-between items-center mb-5">
           <div>
             <h3 class="text-xl font-extrabold">Criar ficha de treino</h3>
-            <p class="text-xs muted">
-              Selecione aluno, dia e configure os exercícios.
-            </p>
+            <p class="text-xs muted">Selecione aluno, dia e configure os exercícios.</p>
           </div>
-          <button onclick="closeModal('workoutModal')" class="text-2xl muted">
-            ×
-          </button>
+          <button onclick="closeModal('workoutModal')" class="text-2xl muted">×</button>
         </div>
         <form id="workoutForm" class="space-y-4">
           <div>
-            <label class="text-xs muted block mb-1">Aluno *</label
-            ><select id="workoutStudent" class="field" required></select>
+            <label class="text-xs muted block mb-1">Aluno *</label>
+            <select id="workoutStudent" class="field" required></select>
           </div>
           <div class="grid sm:grid-cols-2 gap-3">
             <div>
-              <label class="text-xs muted block mb-1">Dia da semana *</label
-              ><select id="workoutDay" class="field" required></select>
+              <label class="text-xs muted block mb-1">Dia da semana *</label>
+              <select id="workoutDay" class="field" required></select>
             </div>
             <div>
-              <label class="text-xs muted block mb-1"
-                >Personal responsável *</label
-              ><input
-                id="trainerName"
-                class="field"
-                placeholder="Nome do personal"
-                required
-              />
+              <label class="text-xs muted block mb-1">Personal responsável *</label>
+              <input id="trainerName" class="field" placeholder="Nome do personal" required />
             </div>
           </div>
           <div>
-            <label class="text-xs muted block mb-1">Nome da ficha</label
-            ><input
-              id="workoutName"
-              class="field"
-              placeholder="Ex.: Treino A — Peito e tríceps"
-              required
-            />
+            <label class="text-xs muted block mb-1">Nome da ficha</label>
+            <input id="workoutName" class="field" placeholder="Ex.: Treino A — Peito e tríceps" required />
           </div>
           <div>
-            <label class="text-xs muted block mb-2"
-              >Exercícios (marque os desejados)</label
-            >
-            <div
-              id="exerciseChoices"
-              class="grid sm:grid-cols-2 gap-2 max-h-56 overflow-auto pr-1"
-            ></div>
+            <label class="text-xs muted block mb-2">Exercícios (marque os desejados)</label>
+            <div id="exerciseChoices" class="grid sm:grid-cols-2 gap-2 max-h-56 overflow-auto pr-1"></div>
           </div>
           <div class="flex justify-end gap-2 pt-2">
-            <button
-              type="button"
-              class="btn btn-ghost"
-              onclick="closeModal('workoutModal')"
-            >
-              Cancelar
-            </button>
+            <button type="button" class="btn btn-ghost" onclick="closeModal('workoutModal')">Cancelar</button>
             <button class="btn btn-primary">Salvar ficha</button>
           </div>
         </form>
       </div>
     </div>
 
-    <div
-      id="detailModal"
-      class="modal-back"
-      onclick="if (event.target === this) closeModal('detailModal');"
-    >
+    <div id="detailModal" class="modal-back" onclick="if (event.target === this) closeModal('detailModal');">
       <div class="modal">
         <div class="flex justify-between items-center mb-4">
           <div>
             <h3 id="detailTitle" class="text-xl font-extrabold">Ficha</h3>
             <p id="detailSub" class="text-xs muted"></p>
           </div>
-          <button onclick="closeModal('detailModal')" class="text-2xl muted">
-            ×
-          </button>
+          <button onclick="closeModal('detailModal')" class="text-2xl muted">×</button>
         </div>
         <div id="detailContent"></div>
       </div>
@@ -846,60 +487,49 @@
 
     <script>
       /* =========================================================
-   PULSE FIT — v2 (com login de personal e aluno)
+   PULSE FIT — v3 (sincronização em tempo real via Firebase)
    ========================================================= */
+
+      /* ---------------------------------------------------------
+   ⚙️ CONFIGURAÇÃO DO FIREBASE
+   ---------------------------------------------------------
+   1. Acesse https://console.firebase.google.com
+   2. Crie um projeto gratuito
+   3. Menu lateral → Compilação → Realtime Database → Criar banco de dados
+      • Local: us-central1
+      • Regras: Iniciar no modo de teste
+   4. Engrenagem ⚙️ → Configurações do projeto → aba Geral
+   5. Seus apps → clique em Web (</>)
+   6. Copie o objeto firebaseConfig e cole abaixo
+   --------------------------------------------------------- */
+      const firebaseConfig = {
+        apiKey: "COLE_AQUI",
+        authDomain: "COLE_AQUI.firebaseapp.com",
+        databaseURL: "https://COLE_AQUI-default-rtdb.firebaseio.com",
+        projectId: "COLE_AQUI",
+        storageBucket: "COLE_AQUI.appspot.com",
+        messagingSenderId: "000000000000",
+        appId: "1:000000000000:web:0000000000000000"
+      };
+
+      const FIREBASE_CONFIGURED =
+        !firebaseConfig.apiKey.includes("COLE_AQUI") &&
+        !firebaseConfig.databaseURL.includes("COLE_AQUI");
 
       const EXERCISES = {
         "Atividades aeróbicas": ["Bicicleta", "Esteira", "Step"],
-        Peitorais: [
-          "Supino reto",
-          "Supino inclinado",
-          "Supino declinado",
-          "Voador peitoral",
-          "Crucifixo",
-          "Cross-over",
-        ],
-        Deltóides: [
-          "Desenvolvimento",
-          "Desenvolvimento máquina",
-          "Elevação lateral",
-          "Elevação frontal",
-          "Deltóide posterior",
-          "Remada alta",
-        ],
-        "Membros inferiores": [
-          "Agachamento",
-          "Extensora",
-          "Flexão horizontal",
-          "Adutora",
-          "Abdução",
-          "Glúteos",
-          "Pórtico",
-          "Leg press",
-        ],
+        Peitorais: ["Supino reto", "Supino inclinado", "Supino declinado", "Voador peitoral", "Crucifixo", "Cross-over"],
+        Deltóides: ["Desenvolvimento", "Desenvolvimento máquina", "Elevação lateral", "Elevação frontal", "Deltóide posterior", "Remada alta"],
+        "Membros inferiores": ["Agachamento", "Extensora", "Flexão horizontal", "Adutora", "Abdução", "Glúteos", "Pórtico", "Leg press"],
         Abdome: ["Reto abdominal", "Oblíquos", "Step"],
-        Dorsais: [
-          "Pulley costas",
-          "Pulley frente",
-          "Remada sentado",
-          "Remada pulley",
-          "Voador dorsal",
-          "Pull-over",
-          "Remada",
-          "Graviton",
-        ],
-        Bíceps: [
-          "Rosca direta",
-          "Rosca Scott",
-          "Rosca alternada",
-          "Rosca cônica",
-          "Rosca inversa",
-        ],
+        Dorsais: ["Pulley costas", "Pulley frente", "Remada sentado", "Remada pulley", "Voador dorsal", "Pull-over", "Remada", "Graviton"],
+        Bíceps: ["Rosca direta", "Rosca Scott", "Rosca alternada", "Rosca cônica", "Rosca inversa"],
         Tríceps: ["Pulley", "Testa", "Francês", "Diagonal"],
         Panturrilha: ["Cadeira em pé", "Sentado"],
       };
 
       const KEY = "pulsefit_v2";
+      const SESSION_KEY = "pulsefit_session";
       const ADMIN_EMAIL = "admin@pulsefit.com";
       const ADMIN_PASS = "123456";
 
@@ -917,32 +547,12 @@
         admin: [
           { id: "dashboard", icon: "◫", label: "Visão geral", short: "Início" },
           { id: "alunos", icon: "♙", label: "Alunos", short: "Alunos" },
-          {
-            id: "treinos",
-            icon: "▤",
-            label: "Fichas de treino",
-            short: "Treinos",
-          },
-          {
-            id: "acompanhamento",
-            icon: "◉",
-            label: "Acompanhamento",
-            short: "Ao vivo",
-          },
+          { id: "treinos", icon: "▤", label: "Fichas de treino", short: "Treinos" },
+          { id: "acompanhamento", icon: "◉", label: "Acompanhamento", short: "Ao vivo" },
         ],
         aluno: [
-          {
-            id: "meusTreinos",
-            icon: "▤",
-            label: "Meus treinos",
-            short: "Treinos",
-          },
-          {
-            id: "historico",
-            icon: "◷",
-            label: "Histórico",
-            short: "Histórico",
-          },
+          { id: "meusTreinos", icon: "▤", label: "Meus treinos", short: "Treinos" },
+          { id: "historico", icon: "◷", label: "Histórico", short: "Histórico" },
         ],
       };
 
@@ -962,16 +572,8 @@
           : "id-" + Date.now() + "-" + Math.random().toString(16).slice(2);
 
       const esc = (s) =>
-        String(s ?? "").replace(
-          /[&<>"']/g,
-          (c) =>
-            ({
-              "&": "&amp;",
-              "<": "&lt;",
-              ">": "&gt;",
-              '"': "&quot;",
-              "'": "&#39;",
-            })[c],
+        String(s ?? "").replace(/[&<>"']/g, (c) =>
+          ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
         );
       const cpfDigits = (s) => String(s || "").replace(/\D/g, "");
       function maskCpf(v) {
@@ -990,8 +592,7 @@
           .join("")
           .toUpperCase();
       const todayId = () => DAYS[(new Date().getDay() + 6) % 7].id;
-      const dayLabel = (id) =>
-        DAYS.find((d) => d.id === id)?.label || "Sem dia definido";
+      const dayLabel = (id) => DAYS.find((d) => d.id === id)?.label || "Sem dia definido";
 
       function toast(t) {
         const el = document.createElement("div");
@@ -1006,7 +607,6 @@
 
       /* =========================================================
    APITO — compatível com qualquer celular e computador
-   Web Audio API + fallback em <audio> (WAV gerado em memória)
    ========================================================= */
       let audioCtx = null;
       let whistleAudioEl = null;
@@ -1016,86 +616,47 @@
         if (audioCtx) return audioCtx;
         const AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return null;
-        try {
-          audioCtx = new AC();
-        } catch (err) {
-          audioCtx = null;
-        }
+        try { audioCtx = new AC(); } catch (err) { audioCtx = null; }
         return audioCtx;
       }
 
-      /* Desbloqueia o áudio no primeiro toque/clique/tecla
-         (regra de autoplay dos navegadores móveis, inclusive iOS Safari) */
       function unlockAudio() {
         const ctx = getAudioCtx();
-        if (
-          ctx &&
-          ctx.state !== "running" &&
-          typeof ctx.resume === "function"
-        ) {
-          try {
-            ctx.resume().catch(() => {});
-          } catch (err) {}
+        if (ctx && ctx.state !== "running" && typeof ctx.resume === "function") {
+          try { ctx.resume().catch(() => {}); } catch (err) {}
         }
       }
 
-      /* Gera um WAV curto de apito (fallback para navegadores sem Web Audio) */
       function buildWhistleWavUrl() {
-        const sr = 22050;
-        const dur = 0.32;
-        const n = Math.floor(sr * dur);
+        const sr = 22050, dur = 0.32, n = Math.floor(sr * dur);
         const pcm = new Int16Array(n);
         let phase = 0;
-
         for (let i = 0; i < n; i++) {
           const t = i / sr;
           let freq;
           if (t < 0.07) freq = 1300 + 1100 * (t / 0.07);
           else freq = 2400 - 600 * Math.min(1, (t - 0.07) / 0.2);
-
           phase += (2 * Math.PI * freq) / sr;
-
           let env;
           if (t < 0.015) env = t / 0.015;
           else env = Math.max(0, 1 - (t - 0.015) / 0.28);
           env *= 0.55;
-
           pcm[i] = Math.round(Math.sin(phase) * env * 32767);
         }
-
         const buf = new ArrayBuffer(44 + n * 2);
         const view = new DataView(buf);
-        const writeStr = (off, str) => {
-          for (let i = 0; i < str.length; i++)
-            view.setUint8(off + i, str.charCodeAt(i));
-        };
-
-        writeStr(0, "RIFF");
-        view.setUint32(4, 36 + n * 2, true);
-        writeStr(8, "WAVE");
-        writeStr(12, "fmt ");
-        view.setUint32(16, 16, true);
-        view.setUint16(20, 1, true);
-        view.setUint16(22, 1, true);
-        view.setUint32(24, sr, true);
-        view.setUint32(28, sr * 2, true);
-        view.setUint16(32, 2, true);
-        view.setUint16(34, 16, true);
-        writeStr(36, "data");
-        view.setUint32(40, n * 2, true);
+        const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
+        writeStr(0, "RIFF"); view.setUint32(4, 36 + n * 2, true); writeStr(8, "WAVE");
+        writeStr(12, "fmt "); view.setUint32(16, 16, true); view.setUint16(20, 1, true);
+        view.setUint16(22, 1, true); view.setUint32(24, sr, true); view.setUint32(28, sr * 2, true);
+        view.setUint16(32, 2, true); view.setUint16(34, 16, true);
+        writeStr(36, "data"); view.setUint32(40, n * 2, true);
         for (let i = 0; i < n; i++) view.setInt16(44 + i * 2, pcm[i], true);
-
-        try {
-          return URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
-        } catch (err) {
+        try { return URL.createObjectURL(new Blob([buf], { type: "audio/wav" })); }
+        catch (err) {
           let bin = "";
           const bytes = new Uint8Array(buf);
-          for (let i = 0; i < bytes.length; i += 0x8000) {
-            bin += String.fromCharCode.apply(
-              null,
-              bytes.subarray(i, i + 0x8000),
-            );
-          }
+          for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
           return "data:audio/wav;base64," + btoa(bin);
         }
       }
@@ -1110,187 +671,254 @@
             document.body.appendChild(whistleAudioEl);
           }
           if (!whistleWavUrl) whistleWavUrl = buildWhistleWavUrl();
-          if (whistleAudioEl.src !== whistleWavUrl)
-            whistleAudioEl.src = whistleWavUrl;
-          try {
-            whistleAudioEl.currentTime = 0;
-          } catch (err) {}
+          if (whistleAudioEl.src !== whistleWavUrl) whistleAudioEl.src = whistleWavUrl;
+          try { whistleAudioEl.currentTime = 0; } catch (err) {}
           const p = whistleAudioEl.play();
           if (p && typeof p.catch === "function") p.catch(() => {});
         } catch (err) {}
       }
 
-      /* Toca o apito: Web Audio quando disponível, senão WAV */
       function playWhistle() {
         const ctx = getAudioCtx();
-        if (!ctx) {
-          playFallbackWhistle();
-          return;
-        }
-
+        if (!ctx) { playFallbackWhistle(); return; }
         try {
-          if (ctx.state !== "running" && typeof ctx.resume === "function") {
-            ctx.resume().catch(() => {});
-          }
-
+          if (ctx.state !== "running" && typeof ctx.resume === "function") ctx.resume().catch(() => {});
           const t0 = ctx.currentTime + 0.03;
-
           const master = ctx.createGain();
           master.gain.setValueAtTime(0.0001, t0);
           master.connect(ctx.destination);
-
           const osc = ctx.createOscillator();
           osc.type = "sine";
           osc.frequency.setValueAtTime(1500, t0);
           osc.frequency.exponentialRampToValueAtTime(2600, t0 + 0.09);
           osc.frequency.exponentialRampToValueAtTime(2000, t0 + 0.26);
-
           const osc2 = ctx.createOscillator();
           osc2.type = "triangle";
           osc2.frequency.setValueAtTime(3000, t0);
           osc2.frequency.exponentialRampToValueAtTime(5200, t0 + 0.09);
           osc2.frequency.exponentialRampToValueAtTime(4000, t0 + 0.26);
-
           const harm = ctx.createGain();
           harm.gain.value = 0.22;
-
-          osc.connect(master);
-          osc2.connect(harm);
-          harm.connect(master);
-
+          osc.connect(master); osc2.connect(harm); harm.connect(master);
           master.gain.exponentialRampToValueAtTime(0.32, t0 + 0.02);
           master.gain.setValueAtTime(0.32, t0 + 0.2);
           master.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.32);
-
-          osc.start(t0);
-          osc2.start(t0);
-          osc.stop(t0 + 0.34);
-          osc2.stop(t0 + 0.34);
-
-          osc.onended = () => {
-            try {
-              master.disconnect();
-            } catch (err) {}
-          };
-        } catch (err) {
-          playFallbackWhistle();
-        }
+          osc.start(t0); osc2.start(t0); osc.stop(t0 + 0.34); osc2.stop(t0 + 0.34);
+          osc.onended = () => { try { master.disconnect(); } catch (err) {} };
+        } catch (err) { playFallbackWhistle(); }
       }
 
-      /* Desbloqueio global: qualquer toque, clique ou tecla libera o som */
       ["pointerdown", "touchstart", "mousedown", "keydown"].forEach((evt) => {
         document.addEventListener(evt, unlockAudio, { passive: true });
       });
 
-      /* ---------------- estado / persistência ---------------- */
+      /* =========================================================
+   ESTADO
+   ========================================================= */
+      let firebaseDb = null;
+      let db = { students: [], workouts: [], logs: [] };
+      let session = null;
+      let studentDay = todayId();
+      let dataInitialized = false;
+
+      /* ---------------- localStorage (fallback) ---------------- */
+      function persistLocal() {
+        try {
+          localStorage.setItem(KEY, JSON.stringify({
+            students: db.students,
+            workouts: db.workouts,
+            logs: db.logs,
+          }));
+        } catch (e) {}
+      }
+
+      function loadLocal() {
+        try {
+          const raw = localStorage.getItem(KEY);
+          if (!raw) return false;
+          const data = JSON.parse(raw);
+          db.students = data.students || [];
+          db.workouts = data.workouts || [];
+          db.logs = data.logs || [];
+          return true;
+        } catch (e) { return false; }
+      }
+
+      function persistSession() {
+        try {
+          if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+          else localStorage.removeItem(SESSION_KEY);
+        } catch (e) {}
+      }
+
+      function loadSessionFromLocal() {
+        try {
+          const raw = localStorage.getItem(SESSION_KEY);
+          session = raw ? JSON.parse(raw) : null;
+        } catch (e) { session = null; }
+      }
+
+      /* ---------------- Firebase: init + sync ---------------- */
+      function initFirebase() {
+        if (!FIREBASE_CONFIGURED) return false;
+        try {
+          firebase.initializeApp(firebaseConfig);
+          firebaseDb = firebase.database();
+          return true;
+        } catch (err) {
+          console.error("Firebase init falhou:", err);
+          firebaseDb = null;
+          return false;
+        }
+      }
+
+      /* ---------------- Seed inicial ---------------- */
       function seedData() {
         const now = new Date().toISOString();
         const sid = uid();
         return {
           students: [
-            {
-              id: sid,
-              name: "Ana Souza",
-              cpf: "123.456.789-00",
-              email: "ana@pulsefit.com",
-              password: "123456",
-              created: now,
-            },
+            { id: sid, name: "Ana Souza", cpf: "123.456.789-00", email: "ana@pulsefit.com", password: "123456", created: now },
           ],
           workouts: [
             {
-              id: uid(),
-              studentId: sid,
-              name: "Treino A — Peito e tríceps",
-              trainer: "Equipe Pulse Fit",
-              day: "seg",
+              id: uid(), studentId: sid, name: "Treino A — Peito e tríceps",
+              trainer: "Equipe Pulse Fit", day: "seg",
               exercises: [
-                {
-                  name: "Supino reto",
-                  group: "Peitorais",
-                  sets: 3,
-                  reps: 12,
-                  done: 0,
-                },
-                {
-                  name: "Supino inclinado",
-                  group: "Peitorais",
-                  sets: 3,
-                  reps: 10,
-                  done: 0,
-                },
-                {
-                  name: "Pulley",
-                  group: "Tríceps",
-                  sets: 3,
-                  reps: 12,
-                  done: 0,
-                },
+                { name: "Supino reto", group: "Peitorais", sets: 3, reps: 12, done: 0 },
+                { name: "Supino inclinado", group: "Peitorais", sets: 3, reps: 10, done: 0 },
+                { name: "Pulley", group: "Tríceps", sets: 3, reps: 12, done: 0 },
                 { name: "Testa", group: "Tríceps", sets: 3, reps: 12, done: 0 },
               ],
               created: now,
             },
           ],
           logs: [],
-          session: null,
         };
       }
 
-      function loadDB() {
-        try {
-          const raw = localStorage.getItem(KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            parsed.students = parsed.students || [];
-            parsed.workouts = parsed.workouts || [];
-            parsed.logs = parsed.logs || [];
-            parsed.session = parsed.session || null;
-            return parsed;
-          }
-        } catch (e) {
-          /* ignora */
-        }
-        const seeded = seedData();
-        localStorage.setItem(KEY, JSON.stringify(seeded));
-        return seeded;
-      }
-
-      let db = loadDB();
-      let studentDay = todayId();
-
-      function persist() {
-        localStorage.setItem(KEY, JSON.stringify(db));
-      }
-      function save() {
-        persist();
+      /* ---------------- Save helpers (local + Firebase) ---------------- */
+      function saveStudent(st) {
+        persistLocal();
         renderAll();
+        if (!firebaseDb) return;
+        try {
+          firebaseDb.ref("pulsefit/students/" + st.id).set(st)
+            .catch((e) => console.error("Firebase save student:", e));
+        } catch (e) { console.error(e); }
       }
 
-      /* ---------------- autenticação ---------------- */
-      document.getElementById("loginForm").addEventListener("submit", (e) => {
+      function removeStudentRemote(id) {
+        if (!firebaseDb) return;
+        try {
+          firebaseDb.ref("pulsefit/students/" + id).remove().catch(() => {});
+        } catch (e) {}
+      }
+
+      function saveWorkout(w) {
+        persistLocal();
+        renderAll();
+        if (!firebaseDb) return;
+        try {
+          firebaseDb.ref("pulsefit/workouts/" + w.id).set(w)
+            .catch((e) => console.error("Firebase save workout:", e));
+        } catch (e) { console.error(e); }
+      }
+
+      function removeWorkoutRemote(id) {
+        if (!firebaseDb) return;
+        try {
+          firebaseDb.ref("pulsefit/workouts/" + id).remove().catch(() => {});
+        } catch (e) {}
+      }
+
+      function addLogRemote(log) {
+        if (!firebaseDb) return;
+        try {
+          firebaseDb.ref("pulsefit/logs/" + log.id).set(log)
+            .catch((e) => console.error("Firebase save log:", e));
+        } catch (e) { console.error(e); }
+      }
+
+      function removeLogRemote(id) {
+        if (!firebaseDb) return;
+        try {
+          firebaseDb.ref("pulsefit/logs/" + id).remove().catch(() => {});
+        } catch (e) {}
+      }
+
+      /* ---------------- Status de conexão ---------------- */
+      function updateConnectionStatus(connected) {
+        const dot1 = document.getElementById("connDot");
+        const lbl1 = document.getElementById("connLabel");
+        const dot2 = document.getElementById("loginConnDot");
+        const lbl2 = document.getElementById("loginConnLabel");
+
+        if (!FIREBASE_CONFIGURED) {
+          if (dot1) dot1.style.background = "#f59e0b";
+          if (lbl1) lbl1.textContent = "Modo local";
+          if (dot2) dot2.style.background = "#f59e0b";
+          if (lbl2) lbl2.textContent = "Modo local (sem sync)";
+          return;
+        }
+        if (connected) {
+          if (dot1) dot1.style.background = "#a3e635";
+          if (lbl1) lbl1.textContent = "Sincronizado";
+          if (dot2) dot2.style.background = "#a3e635";
+          if (lbl2) lbl2.textContent = "Conectado ao servidor";
+        } else {
+          if (dot1) dot1.style.background = "#f59e0b";
+          if (lbl1) lbl1.textContent = "Offline";
+          if (dot2) dot2.style.background = "#f59e0b";
+          if (lbl2) lbl2.textContent = "Offline (reconectando…)";
+        }
+      }
+
+      /* =========================================================
+   AUTENTICAÇÃO
+   ========================================================= */
+      document.getElementById("loginForm").addEventListener("submit", async (e) => {
         e.preventDefault();
-        const email = document
-          .getElementById("loginEmail")
-          .value.trim()
-          .toLowerCase();
+        const btn = document.getElementById("loginBtn");
+        const email = document.getElementById("loginEmail").value.trim().toLowerCase();
         const pass = document.getElementById("loginPass").value;
 
+        // Admin
         if (email === ADMIN_EMAIL && pass === ADMIN_PASS) {
-          db.session = { role: "admin", name: "Equipe Pulse Fit" };
-          persist();
+          session = { role: "admin", name: "Equipe Pulse Fit" };
+          persistSession();
           enterApp();
           toast("Bem-vindo, personal!");
           return;
         }
 
-        const st = db.students.find(
+        // Aluno — busca sempre do Firebase (garante dados atualizados)
+        btn.disabled = true;
+        btn.textContent = "Verificando…";
+
+        let students = db.students;
+        if (firebaseDb) {
+          try {
+            const snap = await firebaseDb.ref("pulsefit/students").once("value");
+            const data = snap.val() || {};
+            students = Object.values(data);
+            db.students = students; // atualiza cache local
+          } catch (err) {
+            console.error("Falha ao buscar alunos:", err);
+          }
+        }
+
+        btn.disabled = false;
+        btn.textContent = "Entrar";
+
+        const st = students.find(
           (s) => (s.email || "").toLowerCase() === email && s.password === pass,
         );
 
         if (st) {
-          db.session = { role: "aluno", studentId: st.id, name: st.name };
+          session = { role: "aluno", studentId: st.id, name: st.name };
           studentDay = todayId();
-          persist();
+          persistSession();
           enterApp();
           toast("Boa semana, " + st.name.split(" ")[0] + "!");
           return;
@@ -1300,48 +928,33 @@
       });
 
       function logout() {
-        const hadSession = !!db.session;
-        db.session = null;
-        if (hadSession) persist();
+        session = null;
+        persistSession();
         document.getElementById("app").classList.add("hidden");
         document.getElementById("loginScreen").classList.remove("hidden");
         document.getElementById("loginForm").reset();
-        document
-          .querySelectorAll(".modal-back")
-          .forEach((m) => m.classList.remove("open"));
+        document.querySelectorAll(".modal-back").forEach((m) => m.classList.remove("open"));
       }
 
       function enterApp() {
-        const s = db.session;
-        if (!s) {
-          logout();
-          return;
-        }
+        if (!session) { logout(); return; }
 
         document.getElementById("loginScreen").classList.add("hidden");
         document.getElementById("app").classList.remove("hidden");
 
-        const isAdmin = s.role === "admin";
-        const displayName = isAdmin ? "Equipe Pulse Fit" : s.name || "Aluno";
+        const isAdmin = session.role === "admin";
+        const displayName = isAdmin ? "Equipe Pulse Fit" : session.name || "Aluno";
         const roleLabel = isAdmin ? "Área do personal" : "Área do aluno";
 
         document.getElementById("userName").textContent = displayName;
         document.getElementById("userRole").textContent = roleLabel;
-        document.getElementById("avatar").textContent = isAdmin
-          ? "PF"
-          : initials(displayName);
+        document.getElementById("avatar").textContent = isAdmin ? "PF" : initials(displayName);
         document.getElementById("topUserName").textContent = displayName;
         document.getElementById("topUserRole").textContent = roleLabel;
-        document.getElementById("topAvatar").textContent = isAdmin
-          ? "PF"
-          : initials(displayName);
+        document.getElementById("topAvatar").textContent = isAdmin ? "PF" : initials(displayName);
 
-        document.getElementById("menuLabel").textContent = isAdmin
-          ? "Menu principal"
-          : "Área do aluno";
-        document.getElementById("sideInfoTitle").textContent = isAdmin
-          ? "Academia em movimento"
-          : "Foco na sua evolução";
+        document.getElementById("menuLabel").textContent = isAdmin ? "Menu principal" : "Área do aluno";
+        document.getElementById("sideInfoTitle").textContent = isAdmin ? "Academia em movimento" : "Foco na sua evolução";
         document.getElementById("sideInfoText").textContent = isAdmin
           ? "Organize os treinos e acompanhe a evolução de cada aluno."
           : "Veja os treinos da semana definidos pelo seu personal e registre cada série.";
@@ -1353,45 +966,32 @@
 
       /* ---------------- navegação ---------------- */
       function buildNav() {
-        const role = db.session?.role;
+        const role = session?.role;
         if (!role) return;
         const items = MENUS[role];
 
         document.getElementById("mainNav").innerHTML = items
-          .map(
-            (i) =>
-              `<button class="navbtn" data-page="${i.id}"><span>${i.icon}</span><span>${i.label}</span></button>`,
-          )
+          .map((i) => `<button class="navbtn" data-page="${i.id}"><span>${i.icon}</span><span>${i.label}</span></button>`)
           .join("");
 
         document.getElementById("mobileNav").innerHTML = items
-          .map(
-            (i) =>
-              `<button data-page="${i.id}"><span class="text-xl">${i.icon}</span>${i.short}</button>`,
-          )
+          .map((i) => `<button data-page="${i.id}"><span class="text-xl">${i.icon}</span>${i.short}</button>`)
           .join("");
 
-        document
-          .querySelectorAll("[data-page]")
-          .forEach((b) =>
-            b.addEventListener("click", () => showPage(b.dataset.page)),
-          );
+        document.querySelectorAll("[data-page]").forEach((b) =>
+          b.addEventListener("click", () => showPage(b.dataset.page)),
+        );
       }
 
       function showPage(p) {
-        const role = db.session?.role;
+        const role = session?.role;
         if (!role) return;
         const allowed = MENUS[role].map((m) => m.id);
         if (!allowed.includes(p)) p = allowed[0];
 
-        document
-          .querySelectorAll(".page")
-          .forEach((x) => x.classList.toggle("active", x.id === p));
-        document
-          .querySelectorAll("[data-page]")
-          .forEach((x) => x.classList.toggle("active", x.dataset.page === p));
-        document.getElementById("pageTitle").textContent =
-          TITLES[p] || "Painel";
+        document.querySelectorAll(".page").forEach((x) => x.classList.toggle("active", x.id === p));
+        document.querySelectorAll("[data-page]").forEach((x) => x.classList.toggle("active", x.dataset.page === p));
+        document.getElementById("pageTitle").textContent = TITLES[p] || "Painel";
 
         if (p === "acompanhamento") renderLive();
         if (p === "meusTreinos") renderStudentArea();
@@ -1403,16 +1003,12 @@
       /* =========================================================
    ÁREA DO PERSONAL (ADMIN)
    ========================================================= */
-
-      /* ---------- modal de aluno ---------- */
       function openStudentModal(id) {
         const form = document.getElementById("studentForm");
         form.reset();
         const st = id ? db.students.find((s) => s.id === id) : null;
 
-        document.getElementById("studentModalTitle").textContent = st
-          ? "Editar aluno"
-          : "Cadastrar aluno";
+        document.getElementById("studentModalTitle").textContent = st ? "Editar aluno" : "Cadastrar aluno";
         document.getElementById("studentModalSub").textContent = st
           ? "Atualize os dados e o acesso do aluno."
           : "Preencha os dados para criar o perfil e o acesso.";
@@ -1439,90 +1035,48 @@
         const id = document.getElementById("studentEditId").value;
         const name = document.getElementById("studentName").value.trim();
         const cpf = maskCpf(document.getElementById("studentCpf").value);
-        const email = document
-          .getElementById("studentEmail")
-          .value.trim()
-          .toLowerCase();
+        const email = document.getElementById("studentEmail").value.trim().toLowerCase();
         const password = document.getElementById("studentPass").value;
 
-        if (cpfDigits(cpf).length !== 11) {
-          toast("Informe um CPF com 11 números.");
-          return;
-        }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          toast("Informe um e-mail válido.");
-          return;
-        }
-        if (password.length < 4) {
-          toast("A senha precisa ter ao menos 4 caracteres.");
-          return;
-        }
-        if (email === ADMIN_EMAIL) {
-          toast("Este e-mail é reservado ao personal.");
-          return;
-        }
+        if (cpfDigits(cpf).length !== 11) { toast("Informe um CPF com 11 números."); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { toast("Informe um e-mail válido."); return; }
+        if (password.length < 4) { toast("A senha precisa ter ao menos 4 caracteres."); return; }
+        if (email === ADMIN_EMAIL) { toast("Este e-mail é reservado ao personal."); return; }
 
-        if (
-          db.students.some(
-            (s) => s.id !== id && cpfDigits(s.cpf) === cpfDigits(cpf),
-          )
-        ) {
-          toast("Este CPF já está cadastrado.");
-          return;
+        if (db.students.some((s) => s.id !== id && cpfDigits(s.cpf) === cpfDigits(cpf))) {
+          toast("Este CPF já está cadastrado."); return;
         }
-        if (
-          db.students.some(
-            (s) => s.id !== id && (s.email || "").toLowerCase() === email,
-          )
-        ) {
-          toast("Este e-mail já está em uso.");
-          return;
+        if (db.students.some((s) => s.id !== id && (s.email || "").toLowerCase() === email)) {
+          toast("Este e-mail já está em uso."); return;
         }
 
         if (id) {
           const st = db.students.find((s) => s.id === id);
-          if (!st) {
-            toast("Aluno não encontrado.");
-            return;
-          }
+          if (!st) { toast("Aluno não encontrado."); return; }
           Object.assign(st, { name, cpf, email, password });
-          save();
+          saveStudent(st);
           closeModal("studentModal");
           toast("Cadastro atualizado com sucesso!");
         } else {
-          db.students.unshift({
-            id: uid(),
-            name,
-            cpf,
-            email,
-            password,
-            created: new Date().toISOString(),
-          });
-          save();
+          const st = { id: uid(), name, cpf, email, password, created: new Date().toISOString() };
+          db.students.unshift(st);
+          saveStudent(st);
           closeModal("studentModal");
           toast("Aluno cadastrado com sucesso!");
         }
       });
 
-      /* ---------- lista de alunos ---------- */
       function renderStudents() {
         const box = document.getElementById("studentList");
         if (!box) return;
-        const q = (
-          document.getElementById("studentSearch")?.value || ""
-        ).toLowerCase();
+        const q = (document.getElementById("studentSearch")?.value || "").toLowerCase();
 
         const list = db.students.filter(
-          (s) =>
-            s.name.toLowerCase().includes(q) ||
-            s.cpf.includes(q) ||
-            (s.email || "").toLowerCase().includes(q),
+          (s) => s.name.toLowerCase().includes(q) || s.cpf.includes(q) || (s.email || "").toLowerCase().includes(q),
         );
 
         box.innerHTML = list.length
-          ? list
-              .map(
-                (s) => `
+          ? list.map((s) => `
     <div class="table-row flex flex-wrap items-center justify-between gap-3 py-4">
       <div class="flex items-center gap-3 min-w-0">
         <div class="w-10 h-10 rounded-xl bg-lime-300/15 text-lime-200 grid place-items-center font-bold shrink-0">${esc(initials(s.name))}</div>
@@ -1537,10 +1091,7 @@
         <button class="btn btn-ghost text-xs" onclick="studentDetails('${s.id}')">Ver perfil</button>
         <button class="btn btn-ghost text-xs text-rose-300" onclick="deleteStudent('${s.id}')">Excluir</button>
       </div>
-    </div>
-  `,
-              )
-              .join("")
+    </div>`).join("")
           : '<p class="muted text-center py-8">Nenhum aluno encontrado.</p>';
       }
 
@@ -1550,15 +1101,10 @@
         const ws = db.workouts.filter((w) => w.studentId === id);
 
         document.getElementById("detailTitle").textContent = s.name;
-        document.getElementById("detailSub").textContent =
-          `CPF: ${s.cpf} · ${s.email || "sem e-mail"}`;
+        document.getElementById("detailSub").textContent = `CPF: ${s.cpf} · ${s.email || "sem e-mail"}`;
         document.getElementById("detailContent").innerHTML = `
     <div class="space-y-3">
-      ${
-        ws.length
-          ? ws
-              .map(
-                (w) => `
+      ${ws.length ? ws.map((w) => `
         <div class="rounded-xl bg-white/5 p-3">
           <div class="flex justify-between gap-2">
             <div class="font-bold">${esc(w.name)}</div>
@@ -1566,46 +1112,36 @@
           </div>
           <div class="text-xs muted">Personal: ${esc(w.trainer)} · ${w.exercises.length} exercícios</div>
           <button class="text-lime-300 text-xs mt-2" onclick="closeModal('detailModal');openWorkoutDetail('${w.id}')">Abrir ficha →</button>
-        </div>
-      `,
-              )
-              .join("")
-          : '<p class="muted text-sm">Nenhuma ficha atribuída.</p>'
-      }
+        </div>`).join("") : '<p class="muted text-sm">Nenhuma ficha atribuída.</p>'}
     </div>`;
         document.getElementById("detailModal").classList.add("open");
       }
 
       function deleteStudent(id) {
-        if (
-          !confirm("Excluir este aluno, suas fichas e todo o histórico dele?")
-        )
-          return;
+        if (!confirm("Excluir este aluno, suas fichas e todo o histórico dele?")) return;
         db.students = db.students.filter((s) => s.id !== id);
-        const ids = db.workouts
-          .filter((w) => w.studentId === id)
-          .map((w) => w.id);
+        removeStudentRemote(id);
+
+        const wIds = db.workouts.filter((w) => w.studentId === id).map((w) => w.id);
         db.workouts = db.workouts.filter((w) => w.studentId !== id);
-        db.logs = db.logs.filter((l) => !ids.includes(l.workoutId));
-        save();
+        wIds.forEach(removeWorkoutRemote);
+
+        const lIds = db.logs.filter((l) => wIds.includes(l.workoutId) || l.studentId === id).map((l) => l.id);
+        db.logs = db.logs.filter((l) => !(wIds.includes(l.workoutId) || l.studentId === id));
+        lIds.forEach(removeLogRemote);
+
+        persistLocal();
+        renderAll();
         toast("Cadastro excluído.");
       }
 
-      /* ---------- modal de ficha ---------- */
       function exerciseOptions() {
         return Object.entries(EXERCISES)
-          .map(
-            ([group, names]) =>
-              `<optgroup label="${esc(group)}">` +
-              names
-                .map(
-                  (n) =>
-                    `<option value="${esc(n)}" data-group="${esc(group)}">${esc(n)}</option>`,
-                )
-                .join("") +
-              `</optgroup>`,
-          )
-          .join("");
+          .map(([group, names]) =>
+            `<optgroup label="${esc(group)}">` +
+            names.map((n) => `<option value="${esc(n)}" data-group="${esc(group)}">${esc(n)}</option>`).join("") +
+            `</optgroup>`,
+          ).join("");
       }
 
       function openWorkoutModal() {
@@ -1616,33 +1152,21 @@
         }
 
         document.getElementById("workoutStudent").innerHTML = db.students
-          .map(
-            (s) =>
-              `<option value="${s.id}">${esc(s.name)} — ${esc(s.email || s.cpf)}</option>`,
-          )
+          .map((s) => `<option value="${s.id}">${esc(s.name)} — ${esc(s.email || s.cpf)}</option>`)
           .join("");
 
-        document.getElementById("workoutDay").innerHTML = DAYS.map(
-          (d) =>
-            `<option value="${d.id}" ${d.id === todayId() ? "selected" : ""}>${d.label}</option>`,
-        ).join("");
+        document.getElementById("workoutDay").innerHTML = DAYS
+          .map((d) => `<option value="${d.id}" ${d.id === todayId() ? "selected" : ""}>${d.label}</option>`)
+          .join("");
 
-        document.getElementById("exerciseChoices").innerHTML = Object.entries(
-          EXERCISES,
-        )
-          .map(
-            ([group, names]) =>
-              `<div class="sm:col-span-2 text-xs text-lime-300 font-bold mt-2">${esc(group)}</div>` +
-              names
-                .map(
-                  (n) => `
+        document.getElementById("exerciseChoices").innerHTML = Object.entries(EXERCISES)
+          .map(([group, names]) =>
+            `<div class="sm:col-span-2 text-xs text-lime-300 font-bold mt-2">${esc(group)}</div>` +
+            names.map((n) => `
       <label class="flex items-center gap-2 rounded-lg bg-white/5 p-2 text-sm">
         <input type="checkbox" value="${esc(n)}" data-group="${esc(group)}" class="accent-lime-400">${esc(n)}
-      </label>`,
-                )
-                .join(""),
-          )
-          .join("");
+      </label>`).join(""),
+          ).join("");
 
         document.getElementById("workoutForm").reset();
         document.getElementById("workoutModal").classList.add("open");
@@ -1650,23 +1174,14 @@
 
       document.getElementById("workoutForm").addEventListener("submit", (e) => {
         e.preventDefault();
-        const checks = [
-          ...document.querySelectorAll("#exerciseChoices input:checked"),
-        ];
-        if (!checks.length) {
-          toast("Selecione pelo menos um exercício.");
-          return;
-        }
+        const checks = [...document.querySelectorAll("#exerciseChoices input:checked")];
+        if (!checks.length) { toast("Selecione pelo menos um exercício."); return; }
 
         const exercises = checks.map((c) => ({
-          name: c.value,
-          group: c.dataset.group,
-          sets: 3,
-          reps: 12,
-          done: 0,
+          name: c.value, group: c.dataset.group, sets: 3, reps: 12, done: 0,
         }));
 
-        db.workouts.unshift({
+        const w = {
           id: uid(),
           studentId: document.getElementById("workoutStudent").value,
           name: document.getElementById("workoutName").value.trim(),
@@ -1674,27 +1189,26 @@
           day: document.getElementById("workoutDay").value,
           exercises,
           created: new Date().toISOString(),
-        });
+        };
 
-        save();
+        db.workouts.unshift(w);
+        saveWorkout(w);
         closeModal("workoutModal");
         toast("Ficha criada e atribuída ao aluno!");
       });
 
-      /* ---------- lista de fichas ---------- */
       function renderWorkouts() {
         const box = document.getElementById("workoutList");
         if (!box) return;
 
         box.innerHTML = db.workouts.length
-          ? db.workouts
-              .map((w) => {
-                const s = db.students.find((x) => x.id === w.studentId);
-                const total = w.exercises.reduce((a, e) => a + e.sets, 0);
-                const done = w.exercises.reduce((a, e) => a + e.done, 0);
-                const pct = total ? Math.round((done / total) * 100) : 0;
+          ? db.workouts.map((w) => {
+              const s = db.students.find((x) => x.id === w.studentId);
+              const total = w.exercises.reduce((a, e) => a + e.sets, 0);
+              const done = w.exercises.reduce((a, e) => a + e.done, 0);
+              const pct = total ? Math.round((done / total) * 100) : 0;
 
-                return `<article class="glass rounded-2xl p-5">
+              return `<article class="glass rounded-2xl p-5">
       <div class="flex justify-between gap-2">
         <span class="tag">${esc(s?.name || "Aluno removido")}</span>
         <span class="text-xs muted">${esc(dayLabel(w.day))}</span>
@@ -1707,18 +1221,16 @@
       <div class="progress"><span style="width:${pct}%"></span></div>
       <button class="btn btn-ghost w-full mt-4" onclick="openWorkoutDetail('${w.id}')">Abrir ficha →</button>
     </article>`;
-              })
-              .join("")
+            }).join("")
           : '<div class="glass rounded-2xl p-8 text-center muted md:col-span-2 xl:col-span-3">Nenhuma ficha criada. Clique em “Criar ficha” para começar.</div>';
       }
 
-      /* ---------- detalhe / edição de ficha ---------- */
       function openWorkoutDetail(id) {
         const w = db.workouts.find((x) => x.id === id);
         if (!w) return;
 
         const st = db.students.find((x) => x.id === w.studentId);
-        const isAdmin = db.session?.role === "admin";
+        const isAdmin = session?.role === "admin";
 
         document.getElementById("detailTitle").textContent = w.name;
         document.getElementById("detailSub").textContent =
@@ -1738,9 +1250,7 @@
         }
 
         html += '<div class="space-y-3">';
-        html += w.exercises
-          .map(
-            (x, i) => `
+        html += w.exercises.map((x, i) => `
     <div class="rounded-xl bg-white/5 p-3">
       <div class="flex justify-between gap-2 items-start">
         <div class="min-w-0">
@@ -1758,10 +1268,7 @@
                 onclick="completeSet('${w.id}', ${i})">
           ${x.done >= x.sets ? "✓ Concluído" : "＋ Marcar série"}
         </button>
-
-        ${
-          isAdmin
-            ? `
+        ${isAdmin ? `
         <div class="flex flex-wrap items-center gap-1.5 text-xs">
           <span class="muted">Séries</span>
           <button class="btn btn-ghost !px-2 !py-1" onclick="changeSets('${w.id}', ${i}, -1)">−</button>
@@ -1772,14 +1279,9 @@
           <span class="font-bold w-6 text-center">${x.reps}</span>
           <button class="btn btn-ghost !px-2 !py-1" onclick="changeReps('${w.id}', ${i}, 1)">＋</button>
           <button class="btn btn-ghost !px-2 !py-1 text-rose-300" title="Remover exercício" onclick="removeExercise('${w.id}', ${i})">🗑</button>
-        </div>`
-            : ""
-        }
+        </div>` : ""}
       </div>
-    </div>
-  `,
-          )
-          .join("");
+    </div>`).join("");
         html += "</div>";
 
         if (isAdmin) {
@@ -1801,7 +1303,7 @@
         const w = db.workouts.find((x) => x.id === wid);
         if (!w) return;
         w.day = day;
-        save();
+        saveWorkout(w);
         openWorkoutDetail(wid);
         toast("Dia atualizado para " + dayLabel(day) + ".");
       }
@@ -1812,7 +1314,7 @@
         if (!ex) return;
         ex.sets = Math.max(1, Math.min(20, ex.sets + delta));
         if (ex.done > ex.sets) ex.done = ex.sets;
-        save();
+        saveWorkout(w);
         openWorkoutDetail(wid);
       }
 
@@ -1821,7 +1323,7 @@
         const ex = w?.exercises[idx];
         if (!ex) return;
         ex.reps = Math.max(1, Math.min(100, ex.reps + delta));
-        save();
+        saveWorkout(w);
         openWorkoutDetail(wid);
       }
 
@@ -1830,7 +1332,7 @@
         if (!w) return;
         if (!confirm("Remover este exercício da ficha?")) return;
         w.exercises.splice(idx, 1);
-        save();
+        saveWorkout(w);
         openWorkoutDetail(wid);
         toast("Exercício removido.");
       }
@@ -1843,13 +1345,10 @@
         if (!opt) return;
 
         w.exercises.push({
-          name: opt.value,
-          group: opt.dataset.group || "Geral",
-          sets: 3,
-          reps: 12,
-          done: 0,
+          name: opt.value, group: opt.dataset.group || "Geral",
+          sets: 3, reps: 12, done: 0,
         });
-        save();
+        saveWorkout(w);
         openWorkoutDetail(wid);
         toast("Exercício adicionado.");
       }
@@ -1857,41 +1356,39 @@
       function deleteWorkout(wid) {
         if (!confirm("Excluir esta ficha de treino?")) return;
         db.workouts = db.workouts.filter((w) => w.id !== wid);
+        removeWorkoutRemote(wid);
+        const lIds = db.logs.filter((l) => l.workoutId === wid).map((l) => l.id);
         db.logs = db.logs.filter((l) => l.workoutId !== wid);
-        save();
+        lIds.forEach(removeLogRemote);
+        persistLocal();
+        renderAll();
         closeModal("detailModal");
         toast("Ficha excluída.");
       }
 
-      /* ---------- registrar série ---------- */
       function completeSet(wid, index) {
-        const s = db.session;
-        if (!s) return;
+        if (!session) return;
 
         const w = db.workouts.find((x) => x.id === wid);
         const ex = w?.exercises[index];
         if (!w || !ex) return;
 
-        // segurança: aluno só registra séries das próprias fichas
-        if (s.role === "aluno" && w.studentId !== s.studentId) return;
+        if (session.role === "aluno" && w.studentId !== session.studentId) return;
         if (ex.done >= ex.sets) return;
 
-        playWhistle(); // 🔔 apito ao concluir a série
+        playWhistle();
 
         ex.done++;
-        db.logs.unshift({
-          id: uid(),
-          workoutId: wid,
-          studentId: w.studentId,
-          exercise: ex.name,
-          group: ex.group,
-          series: ex.done,
-          total: ex.sets,
-          reps: ex.reps,
+        const log = {
+          id: uid(), workoutId: wid, studentId: w.studentId,
+          exercise: ex.name, group: ex.group,
+          series: ex.done, total: ex.sets, reps: ex.reps,
           at: new Date().toISOString(),
-        });
+        };
+        db.logs.unshift(log);
 
-        save();
+        saveWorkout(w);
+        addLogRemote(log);
 
         const modal = document.getElementById("detailModal");
         if (modal.classList.contains("open")) openWorkoutDetail(wid);
@@ -1899,33 +1396,23 @@
         toast("Série registrada! 💪");
       }
 
-      /* ---------- acompanhamento ao vivo ---------- */
       function renderLive() {
         const filter = document.getElementById("liveFilter");
         if (!filter) return;
 
         const previous = filter.value;
-        filter.innerHTML =
-          '<option value="all">Todos os alunos</option>' +
-          db.students
-            .map((s) => `<option value="${s.id}">${esc(s.name)}</option>`)
-            .join("");
-        filter.value = db.students.some((s) => s.id === previous)
-          ? previous
-          : "all";
+        filter.innerHTML = '<option value="all">Todos os alunos</option>' +
+          db.students.map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
+        filter.value = db.students.some((s) => s.id === previous) ? previous : "all";
 
         const selected = filter.value;
-        const logs = db.logs.filter(
-          (l) => selected === "all" || l.studentId === selected,
-        );
+        const logs = db.logs.filter((l) => selected === "all" || l.studentId === selected);
 
         document.getElementById("liveList").innerHTML = logs.length
-          ? logs
-              .slice(0, 60)
-              .map((l) => {
-                const s = db.students.find((x) => x.id === l.studentId);
-                const w = db.workouts.find((x) => x.id === l.workoutId);
-                return `<div class="glass rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+          ? logs.slice(0, 60).map((l) => {
+              const s = db.students.find((x) => x.id === l.studentId);
+              const w = db.workouts.find((x) => x.id === l.workoutId);
+              return `<div class="glass rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-lime-300/15 text-lime-200 grid place-items-center">✓</div>
         <div>
@@ -1938,37 +1425,23 @@
         <div class="text-xs muted">${new Date(l.at).toLocaleString("pt-BR")}</div>
       </div>
     </div>`;
-              })
-              .join("")
+            }).join("")
           : '<div class="glass rounded-2xl p-8 text-center muted">Nenhuma série registrada. Abra uma ficha e marque as séries concluídas.</div>';
       }
 
       /* =========================================================
    ÁREA DO ALUNO
    ========================================================= */
-
       function renderStudentArea() {
-        const s = db.session;
-        if (!s || s.role !== "aluno") return;
+        if (!session || session.role !== "aluno") return;
 
-        const st = db.students.find((x) => x.id === s.studentId);
-        if (!st) {
-          toast("Sua conta não foi encontrada.");
-          logout();
-          return;
-        }
+        const st = db.students.find((x) => x.id === session.studentId);
+        if (!st) { toast("Sua conta não foi encontrada."); logout(); return; }
 
         const myWorkouts = db.workouts.filter((w) => w.studentId === st.id);
 
-        // saudação
-        const totalSets = myWorkouts.reduce(
-          (a, w) => a + w.exercises.reduce((b, e) => b + e.sets, 0),
-          0,
-        );
-        const doneSets = myWorkouts.reduce(
-          (a, w) => a + w.exercises.reduce((b, e) => b + e.done, 0),
-          0,
-        );
+        const totalSets = myWorkouts.reduce((a, w) => a + w.exercises.reduce((b, e) => b + e.sets, 0), 0);
+        const doneSets = myWorkouts.reduce((a, w) => a + w.exercises.reduce((b, e) => b + e.done, 0), 0);
         const totalEx = myWorkouts.reduce((a, w) => a + w.exercises.length, 0);
 
         const hoje = myWorkouts.filter((w) => w.day === todayId());
@@ -1979,13 +1452,10 @@
           ? `Você tem ${hoje.length} treino(s) para hoje (${dayLabel(todayId())}). Bora treinar!`
           : `Hoje (${dayLabel(todayId())}) é dia de descanso. Confira os outros dias da semana.`;
 
-        document.getElementById("stuStatWorkouts").textContent =
-          myWorkouts.length;
-        document.getElementById("stuStatSets").textContent =
-          `${doneSets}/${totalSets}`;
+        document.getElementById("stuStatWorkouts").textContent = myWorkouts.length;
+        document.getElementById("stuStatSets").textContent = `${doneSets}/${totalSets}`;
         document.getElementById("stuStatEx").textContent = totalEx;
 
-        // faixa de dias
         const strip = document.getElementById("dayStrip");
         const t = todayId();
         strip.innerHTML = DAYS.map((d) => {
@@ -1993,9 +1463,7 @@
           const active = studentDay === d.id;
           return `<button onclick="selectDay('${d.id}')"
       class="rounded-xl p-2 md:p-3 border transition text-center ${
-        active
-          ? "bg-lime-300/15 border-lime-300/50"
-          : "bg-white/5 border-white/10 hover:bg-white/10"
+        active ? "bg-lime-300/15 border-lime-300/50" : "bg-white/5 border-white/10 hover:bg-white/10"
       }">
       <div class="text-[11px] md:text-xs font-bold ${active ? "text-lime-200" : "muted"}">${d.short}</div>
       <div class="text-sm md:text-lg font-extrabold mt-1 ${count ? "" : "opacity-30"}">${count}</div>
@@ -2003,18 +1471,16 @@
     </button>`;
         }).join("");
 
-        // fichas do dia selecionado
         const list = myWorkouts.filter((w) => w.day === studentDay);
         const box = document.getElementById("studentWorkoutList");
 
         box.innerHTML = list.length
-          ? list
-              .map((w) => {
-                const total = w.exercises.reduce((a, e) => a + e.sets, 0);
-                const done = w.exercises.reduce((a, e) => a + e.done, 0);
-                const pct = total ? Math.round((done / total) * 100) : 0;
+          ? list.map((w) => {
+              const total = w.exercises.reduce((a, e) => a + e.sets, 0);
+              const done = w.exercises.reduce((a, e) => a + e.done, 0);
+              const pct = total ? Math.round((done / total) * 100) : 0;
 
-                return `<article class="glass rounded-2xl p-5">
+              return `<article class="glass rounded-2xl p-5">
       <div class="flex justify-between gap-2">
         <span class="tag">${esc(dayLabel(w.day))}</span>
         <span class="text-xs muted">${w.exercises.length} exercícios</span>
@@ -2028,9 +1494,7 @@
       </div>
 
       <div class="mt-4 space-y-2">
-        ${w.exercises
-          .map(
-            (x, i) => `
+        ${w.exercises.map((x, i) => `
           <div class="rounded-xl bg-white/5 p-3 flex items-center justify-between gap-2">
             <div class="min-w-0">
               <div class="text-sm font-semibold truncate">${esc(x.name)}</div>
@@ -2041,14 +1505,10 @@
                     onclick="completeSet('${w.id}', ${i})">
               ${x.done >= x.sets ? "✓ Feito" : `${x.done}/${x.sets} ＋`}
             </button>
-          </div>
-        `,
-          )
-          .join("")}
+          </div>`).join("")}
       </div>
     </article>`;
-              })
-              .join("")
+            }).join("")
           : `<div class="glass rounded-2xl p-8 text-center muted md:col-span-2 xl:col-span-3">
       Nenhum treino cadastrado para ${esc(dayLabel(studentDay))}. Selecione outro dia na faixa acima.
     </div>`;
@@ -2060,112 +1520,11 @@
       }
 
       function renderStudentHistory() {
-        const s = db.session;
         const box = document.getElementById("studentHistory");
-        if (!s || s.role !== "aluno" || !box) return;
+        if (!session || session.role !== "aluno" || !box) return;
 
-        const logs = db.logs.filter((l) => l.studentId === s.studentId);
+        const logs = db.logs.filter((l) => l.studentId === session.studentId);
 
         box.innerHTML = logs.length
-          ? logs
-              .slice(0, 80)
-              .map((l) => {
-                const w = db.workouts.find((x) => x.id === l.workoutId);
-                return `<div class="glass rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-lime-300/15 text-lime-200 grid place-items-center">✓</div>
-        <div>
-          <div class="font-bold">${esc(l.exercise)} <span class="text-xs muted">· ${esc(l.group)}</span></div>
-          <div class="text-xs muted">${esc(w?.name || "Ficha removida")}</div>
-        </div>
-      </div>
-      <div class="text-right">
-        <div class="text-sm font-bold">Série ${l.series}/${l.total} · ${l.reps} reps</div>
-        <div class="text-xs muted">${new Date(l.at).toLocaleString("pt-BR")}</div>
-      </div>
-    </div>`;
-              })
-              .join("")
-          : '<div class="glass rounded-2xl p-8 text-center muted">Você ainda não registrou nenhuma série. Abra seus treinos e marque as séries concluídas.</div>';
-      }
-
-      /* =========================================================
-   RENDER GERAL
-   ========================================================= */
-      function renderAll() {
-        if (!db.session) return;
-
-        if (db.session.role === "admin") {
-          document.getElementById("statStudents").textContent =
-            db.students.length;
-          document.getElementById("statWorkouts").textContent =
-            db.workouts.length;
-          document.getElementById("statDone").textContent = db.logs.length;
-          document.getElementById("statLive").textContent = new Set(
-            db.logs
-              .filter(
-                (l) => Date.now() - new Date(l.at).getTime() < 60 * 60 * 1000,
-              )
-              .map((l) => l.studentId),
-          ).size;
-
-          document.getElementById("recentStudents").innerHTML =
-            db.students
-              .slice(0, 4)
-              .map(
-                (s) => `
-        <div class="flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <div class="font-semibold text-sm truncate">${esc(s.name)}</div>
-            <div class="text-xs muted truncate">${esc(s.email || s.cpf)}</div>
-          </div>
-          <button class="text-xs text-lime-300 shrink-0" onclick="studentDetails('${s.id}')">Ver ficha →</button>
-        </div>`,
-              )
-              .join("") ||
-            '<p class="muted text-sm py-5 text-center">Nenhum aluno cadastrado ainda.</p>';
-
-          renderStudents();
-          renderWorkouts();
-          renderLive();
-        } else {
-          renderStudentArea();
-          renderStudentHistory();
-        }
-      }
-
-      /* ---------- sincroniza abas do mesmo navegador ---------- */
-      window.addEventListener("storage", (e) => {
-        if (e.key !== KEY) return;
-        try {
-          db = JSON.parse(e.newValue);
-        } catch (_) {
-          return;
-        }
-        if (!db) return;
-        db.students = db.students || [];
-        db.workouts = db.workouts || [];
-        db.logs = db.logs || [];
-
-        if (!db.session) {
-          logout();
-          return;
-        }
-
-        const appHidden = document
-          .getElementById("app")
-          .classList.contains("hidden");
-        if (appHidden) enterApp();
-        else renderAll();
-      });
-
-      /* ---------- boot ---------- */
-      if (db.session) {
-        enterApp();
-      } else {
-        document.getElementById("loginScreen").classList.remove("hidden");
-        document.getElementById("app").classList.add("hidden");
-      }
-    </script>
-  </body>
-</html>
+          ? logs.slice(0, 80).map((l) => {
+              const w = db.workouts.find((x) => x.id === l
