@@ -1004,6 +1004,184 @@
         document.getElementById(id).classList.remove("open");
       }
 
+      /* =========================================================
+   APITO — compatível com qualquer celular e computador
+   Web Audio API + fallback em <audio> (WAV gerado em memória)
+   ========================================================= */
+      let audioCtx = null;
+      let whistleAudioEl = null;
+      let whistleWavUrl = null;
+
+      function getAudioCtx() {
+        if (audioCtx) return audioCtx;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        try {
+          audioCtx = new AC();
+        } catch (err) {
+          audioCtx = null;
+        }
+        return audioCtx;
+      }
+
+      /* Desbloqueia o áudio no primeiro toque/clique/tecla
+         (regra de autoplay dos navegadores móveis, inclusive iOS Safari) */
+      function unlockAudio() {
+        const ctx = getAudioCtx();
+        if (
+          ctx &&
+          ctx.state !== "running" &&
+          typeof ctx.resume === "function"
+        ) {
+          try {
+            ctx.resume().catch(() => {});
+          } catch (err) {}
+        }
+      }
+
+      /* Gera um WAV curto de apito (fallback para navegadores sem Web Audio) */
+      function buildWhistleWavUrl() {
+        const sr = 22050;
+        const dur = 0.32;
+        const n = Math.floor(sr * dur);
+        const pcm = new Int16Array(n);
+        let phase = 0;
+
+        for (let i = 0; i < n; i++) {
+          const t = i / sr;
+          let freq;
+          if (t < 0.07) freq = 1300 + 1100 * (t / 0.07);
+          else freq = 2400 - 600 * Math.min(1, (t - 0.07) / 0.2);
+
+          phase += (2 * Math.PI * freq) / sr;
+
+          let env;
+          if (t < 0.015) env = t / 0.015;
+          else env = Math.max(0, 1 - (t - 0.015) / 0.28);
+          env *= 0.55;
+
+          pcm[i] = Math.round(Math.sin(phase) * env * 32767);
+        }
+
+        const buf = new ArrayBuffer(44 + n * 2);
+        const view = new DataView(buf);
+        const writeStr = (off, str) => {
+          for (let i = 0; i < str.length; i++)
+            view.setUint8(off + i, str.charCodeAt(i));
+        };
+
+        writeStr(0, "RIFF");
+        view.setUint32(4, 36 + n * 2, true);
+        writeStr(8, "WAVE");
+        writeStr(12, "fmt ");
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, 1, true);
+        view.setUint32(24, sr, true);
+        view.setUint32(28, sr * 2, true);
+        view.setUint16(32, 2, true);
+        view.setUint16(34, 16, true);
+        writeStr(36, "data");
+        view.setUint32(40, n * 2, true);
+        for (let i = 0; i < n; i++) view.setInt16(44 + i * 2, pcm[i], true);
+
+        try {
+          return URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
+        } catch (err) {
+          let bin = "";
+          const bytes = new Uint8Array(buf);
+          for (let i = 0; i < bytes.length; i += 0x8000) {
+            bin += String.fromCharCode.apply(
+              null,
+              bytes.subarray(i, i + 0x8000),
+            );
+          }
+          return "data:audio/wav;base64," + btoa(bin);
+        }
+      }
+
+      function playFallbackWhistle() {
+        try {
+          if (!whistleAudioEl) {
+            whistleAudioEl = document.createElement("audio");
+            whistleAudioEl.preload = "auto";
+            whistleAudioEl.setAttribute("playsinline", "");
+            whistleAudioEl.style.display = "none";
+            document.body.appendChild(whistleAudioEl);
+          }
+          if (!whistleWavUrl) whistleWavUrl = buildWhistleWavUrl();
+          if (whistleAudioEl.src !== whistleWavUrl)
+            whistleAudioEl.src = whistleWavUrl;
+          try {
+            whistleAudioEl.currentTime = 0;
+          } catch (err) {}
+          const p = whistleAudioEl.play();
+          if (p && typeof p.catch === "function") p.catch(() => {});
+        } catch (err) {}
+      }
+
+      /* Toca o apito: Web Audio quando disponível, senão WAV */
+      function playWhistle() {
+        const ctx = getAudioCtx();
+        if (!ctx) {
+          playFallbackWhistle();
+          return;
+        }
+
+        try {
+          if (ctx.state !== "running" && typeof ctx.resume === "function") {
+            ctx.resume().catch(() => {});
+          }
+
+          const t0 = ctx.currentTime + 0.03;
+
+          const master = ctx.createGain();
+          master.gain.setValueAtTime(0.0001, t0);
+          master.connect(ctx.destination);
+
+          const osc = ctx.createOscillator();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(1500, t0);
+          osc.frequency.exponentialRampToValueAtTime(2600, t0 + 0.09);
+          osc.frequency.exponentialRampToValueAtTime(2000, t0 + 0.26);
+
+          const osc2 = ctx.createOscillator();
+          osc2.type = "triangle";
+          osc2.frequency.setValueAtTime(3000, t0);
+          osc2.frequency.exponentialRampToValueAtTime(5200, t0 + 0.09);
+          osc2.frequency.exponentialRampToValueAtTime(4000, t0 + 0.26);
+
+          const harm = ctx.createGain();
+          harm.gain.value = 0.22;
+
+          osc.connect(master);
+          osc2.connect(harm);
+          harm.connect(master);
+
+          master.gain.exponentialRampToValueAtTime(0.32, t0 + 0.02);
+          master.gain.setValueAtTime(0.32, t0 + 0.2);
+          master.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.32);
+
+          osc.start(t0);
+          osc2.start(t0);
+          osc.stop(t0 + 0.34);
+          osc2.stop(t0 + 0.34);
+
+          osc.onended = () => {
+            try {
+              master.disconnect();
+            } catch (err) {}
+          };
+        } catch (err) {
+          playFallbackWhistle();
+        }
+      }
+
+      /* Desbloqueio global: qualquer toque, clique ou tecla libera o som */
+      ["pointerdown", "touchstart", "mousedown", "keydown"].forEach((evt) => {
+        document.addEventListener(evt, unlockAudio, { passive: true });
+      });
+
       /* ---------------- estado / persistência ---------------- */
       function seedData() {
         const now = new Date().toISOString();
@@ -1697,6 +1875,8 @@
         // segurança: aluno só registra séries das próprias fichas
         if (s.role === "aluno" && w.studentId !== s.studentId) return;
         if (ex.done >= ex.sets) return;
+
+        playWhistle(); // 🔔 apito ao concluir a série
 
         ex.done++;
         db.logs.unshift({
